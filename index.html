@@ -4,44 +4,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hongsa AI</title>
-<meta name="description" content="Hongsa AI — ผู้ช่วยเขียนโค้ดที่รันในเบราว์เซอร์ของคุณ ไม่ส่งข้อมูลไปเซิร์ฟเวอร์">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="top">
-  <div class="brand">
-    <img src="assets/logo.png" alt="Hongsa AI logo" class="logo">
-    <div>
-      <h1>Hongsa AI</h1>
-      <p class="tag">ผู้ช่วยเขียนโค้ดที่รันในเบราว์เซอร์ของคุณ</p>
+  <div class="brandrow">
+    <div class="brand">
+      <img class="logo" alt="Hongsa AI" src="assets/logo.png">
+      <div>
+        <h1>Hongsa AI</h1>
+        <p class="tag" data-i18n="tag"></p>
+      </div>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-th" type="button">ไทย</button>
+      <button id="lang-en" type="button">EN</button>
     </div>
   </div>
 
   <div class="controls">
-    <label for="model" class="sr-only">เลือกโมเดล</label>
+    <label for="model" class="sr-only">Model</label>
     <select id="model"></select>
-    <button id="load" class="primary">โหลดโมเดล</button>
+    <button id="load" class="primary" data-i18n="load"></button>
   </div>
-
   <progress id="bar" max="100" value="0" hidden></progress>
-  <div id="status">ยังไม่ได้โหลดโมเดล (โหลดครั้งแรกอาจนาน แนะนำให้ใช้ Wi-Fi)</div>
+  <div id="status"></div>
 </header>
 
 <main id="chat" aria-live="polite">
-  <div class="msg bot">สวัสดีครับ ผมคือ Hongsa AI 🪽<br>กด "โหลดโมเดล" ก่อน แล้วลองสั่งเป็นภาษาอังกฤษ เช่น <em>Write a Python function that reverses a string</em></div>
+  <div class="msg bot" data-i18n="welcome"></div>
 </main>
 
 <footer class="bottom">
   <div class="inputrow">
-    <textarea id="input" placeholder="พิมพ์คำสั่ง... (Enter = ส่ง, Shift+Enter = ขึ้นบรรทัดใหม่)" rows="2"></textarea>
+    <textarea id="input" rows="2" data-i18n-ph="placeholder"></textarea>
     <div class="btns">
-      <button id="send" class="primary">ส่ง</button>
-      <button id="stop" disabled>หยุด</button>
+      <button id="send" class="primary" data-i18n="send"></button>
+      <button id="stop" disabled data-i18n="stop"></button>
     </div>
   </div>
-  <p class="credit">Powered by Qwen2.5-Coder (Apache-2.0) · รันด้วย wllama (llama.cpp WebAssembly)</p>
+  <p class="credit" data-i18n="credit"></p>
 </footer>
 
 <script type="module" src="app.js"></script>
