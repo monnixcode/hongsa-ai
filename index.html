@@ -1,51 +1,56 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hongsa AI</title>
+<title>MONNIX Ai</title>
+<meta name="description" content="MONNIX Ai - run a local AI model entirely in your browser. Bring your own .gguf file.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="top">
-  <div class="brandrow">
-    <div class="brand">
-      <img class="logo" alt="Hongsa AI" src="assets/logo.png">
-      <div>
-        <h1>Hongsa AI</h1>
-        <p class="tag" data-i18n="tag"></p>
-      </div>
-    </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button id="lang-th" type="button">ไทย</button>
-      <button id="lang-en" type="button">EN</button>
+  <div class="brand">
+    <img class="logo" alt="MONNIX Ai logo" src="assets/logo.png">
+    <div>
+      <h1>MONNIX Ai</h1>
+      <p class="tag">Run AI in your browser with your own .gguf model</p>
     </div>
   </div>
 
-  <div class="controls">
-    <label for="model" class="sr-only">Model</label>
-    <select id="model"></select>
-    <button id="load" class="primary" data-i18n="load"></button>
+  <div class="actions">
+    <button id="pick" class="primary" type="button">📂 Choose model file (.gguf)</button>
+    <a class="linkbtn" id="hf-browse" target="_blank" rel="noopener"
+       href="https://huggingface.co/models?library=gguf&sort=trending">🤗 Find models on Hugging Face</a>
   </div>
+  <input id="file" type="file" multiple hidden>
+
+  <p class="hint">
+    How to: open Hugging Face, pick a model, go to the Files tab, download a <code>.gguf</code> file,
+    then come back and tap "Choose model file". Files over ~1.5 GB may freeze a phone.
+    <a id="hf-rec" target="_blank" rel="noopener"
+       href="https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/tree/main">Suggested: Qwen2.5-Coder 1.5B</a>
+  </p>
+
   <progress id="bar" max="100" value="0" hidden></progress>
-  <div id="status"></div>
+  <div id="status">No model selected yet</div>
 </header>
 
 <main id="chat" aria-live="polite">
-  <div class="msg bot" data-i18n="welcome"></div>
+  <div class="msg bot">Hi, I'm MONNIX Ai 🪽
+Choose a .gguf model file from your device first (or download one from Hugging Face), then try: Write a Python function that reverses a string</div>
 </main>
 
 <footer class="bottom">
   <div class="inputrow">
-    <textarea id="input" rows="2" data-i18n-ph="placeholder"></textarea>
+    <textarea id="input" rows="2" placeholder="Type a prompt... (Enter = send, Shift+Enter = new line)"></textarea>
     <div class="btns">
-      <button id="send" class="primary" data-i18n="send"></button>
-      <button id="stop" disabled data-i18n="stop"></button>
+      <button id="send" class="primary" type="button">Send</button>
+      <button id="stop" type="button" disabled>Stop</button>
     </div>
   </div>
-  <p class="credit" data-i18n="credit"></p>
+  <p class="credit">Model files are read on your device only and never uploaded · powered by wllama (llama.cpp WebAssembly) · models belong to their own authors and licenses</p>
 </footer>
 
 <script type="module" src="app.js"></script>
